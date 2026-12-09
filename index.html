@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1b">
+<title>Richiez AI Music Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d1b;color:#f5f7ff;font-family:Arial,sans-serif}
+header{padding:22px 17px;background:#111a30;border-bottom:1px solid #263453}
+header h1{margin:0;color:#55b9ff;font-size:23px}
+header p{color:#aebbd2;font-size:13px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#10182a;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;background:#202d47;color:white;border:0;padding:11px 14px;border-radius:9px}
+nav button.active{background:#087bd5}
+main{padding:16px;max-width:950px;margin:auto}
+section{display:none}
+section.active{display:block}
+.card{background:#141f35;border:1px solid #263957;border-radius:14px;padding:17px;margin-bottom:14px}
+h2{color:#62c1ff;margin-top:5px}
+h3{color:#a7d9ff}
+p{line-height:1.6;color:#d0d9e9}
+button,.action{background:#087bd5;color:white;border:0;border-radius:9px;padding:12px 16px;font-size:14px;cursor:pointer;margin:4px 2px}
+button:active{opacity:.7}
+input,textarea,select{width:100%;padding:13px;border-radius:9px;background:#0b1425;border:1px solid #344765;color:white;margin:7px 0}
+textarea{min-height:85px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.stat{background:#1c2d49;padding:16px;border-radius:12px}
+.stat strong{display:block;font-size:22px;color:#65c5ff}
+.pad{height:85px;font-size:17px;background:#233b60}
+.pad:active{background:#087bd5}
+.lesson{border-left:3px solid #29a4fa;padding:8px 13px;margin:12px 0}
+.output{background:#0b1425;padding:13px;border-radius:9px;min-height:65px;white-space:pre-wrap}
+footer{text-align:center;color:#778ba9;padding:25px;font-size:12px}
+.small{font-size:12px;color:#91a6c5}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎵 RICHIEZ AI MUSIC STUDIO</h1>
+<p>Your personal music school, creative studio and production companion.</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('teacher',this)">AI Teacher</button>
+<button onclick="show('beats',this)">Beat Maker</button>
+<button onclick="show('singing',this)">Singing</button>
+<button onclick="show('afro',this)">Afrobeats</button>
+<button onclick="show('roadmap',this)">My Journey</button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome to your music studio.</h2>
+<p>Learn music production, create beats, improve your voice and develop your own professional sound.</p>
+<button onclick="show('teacher',document.querySelectorAll('nav button')[1])">Meet your music teacher</button>
+</div>
+<div class="grid">
+<div class="stat"><strong>01</strong>Music production</div>
+<div class="stat"><strong>02</strong>Afrobeats</div>
+<div class="stat"><strong>03</strong>Vocal training</div>
+<div class="stat"><strong>04</strong>Professional studio</div>
+</div>
+<div class="card">
+<h3>Your studio goals</h3>
+<p>✓ Learn to make beats</p>
+<p>✓ Record your own songs</p>
+<p>✓ Develop your singing voice</p>
+<p>✓ Learn mixing and mastering</p>
+<p>✓ Prepare music for worldwide release</p>
+</div>
+<div class="card">
+<h3>Start learning</h3>
+<button onclick="show('beats',document.querySelectorAll('nav button')[2])">Make a beat</button>
+<button onclick="show('singing',document.querySelectorAll('nav button')[3])">Train my voice</button>
+</div>
+</section>
+
+<section id="teacher">
+<div class="card">
+<h2>Your AI Music Teacher</h2>
+<p>Ask questions about music production, singing, songwriting and the music industry.</p>
+<label>Your question</label>
+<textarea id="question" placeholder="Example: Teach me how to make my first Afrobeats beat..."></textarea>
+<button onclick="askTeacher()">Ask my teacher</button>
+<button onclick="startVoice()">🎤 Speak</button>
+<button onclick="speakAnswer()">🔊 Read answer aloud</button>
+<div class="output" id="answer">Your teacher's answers will appear here.</div>
+<p class="small">Voice input depends on browser support. This starter teacher uses built-in guidance, not a connected AI model yet.</p>
+</div>
+<div class="card">
+<h3>Suggested questions</h3>
+<button onclick="suggest('How do I make Afrobeats?')">How do I make Afrobeats?</button>
+<button onclick="suggest('How can I improve my singing?')">Improve my singing</button>
+<button onclick="suggest('Teach me music mixing')">Teach me mixing</button>
+<button onclick="suggest('How do I write song lyrics?')">Write song lyrics</button>
+</div>
+</section>
+
+<section id="beats">
+<div class="card">
+<h2>Afrobeats Beat Maker</h2>
+<p>Experiment with a simple drum machine. Tap the pads to create sounds.</p>
+<label>Tempo: <span id="bpmText">110</span> BPM</label>
+<input type="range" min="60" max="180" value="110" id="bpm" oninput="bpmText.innerText=this.value">
+<div class="grid">
+<button class="pad" onclick="playSound('kick')">🥁 Kick</button>
+<button class="pad" onclick="playSound('snare')">Clap</button>
+<button class="pad" onclick="playSound('hat')">Hi-hat</button>
+<button class="pad" onclick="playSound('bass')">Bass</button>
+</div>
+<h3>Beat pattern</h3>
+<p class="small">Select steps to activate them. Press Play to hear your rhythm.</p>
+<div id="sequencer" class="grid"></div>
+<button onclick="toggleBeat()" id="playButton">▶ Play beat</button>
+<button onclick="clearBeat()">Clear pattern</button>
+</div>
+<div class="card">
+<h3>Production lesson</h3>
+<p>Most Afrobeats rhythms use a combination of kick drums, percussion, claps, shakers and bass.</p>
+<p>Start slowly. Build a rhythm first, then add other sounds.</p>
+</div>
+</section>
+
+<section id="singing">
+<div class="card">
+<h2>Singing and Vocal Academy</h2>
+<p>Develop your voice with regular practice.</p>
+<h3>Exercise 1: Breathing</h3>
+<p>Breathe in gently for four counts. Breathe out slowly for four counts. Repeat five times.</p>
+<h3>Exercise 2: Humming</h3>
+<p>Hum gently for 30 seconds. Keep your throat relaxed. Do not force your voice.</p>
+<h3>Exercise 3: Pitch practice</h3>
+<p>Sing a comfortable note, then move slightly higher and lower. Stay within a comfortable range.</p>
+<button onclick="startTimer()">Start 30-second practice</button>
+<p id="timer">Ready when you are.</p>
+</div>
+<div class="card">
+<h3>Songwriting assistant</h3>
+<textarea id="lyrics" placeholder="Write your song idea here..."></textarea>
+<button onclick="saveLyrics()">Save my lyrics</button>
+<p id="lyricStatus"></p>
+</div>
+</section>
+
+<section id="afro">
+<div class="card">
+<h2>Afrobeats Music Academy</h2>
+<p>Learn the foundations of African popular music and develop your own sound.</p>
+<div class="lesson">
+<h3>Lesson 1: Rhythm</h3>
+<p>Learn to count 1, 2, 3, 4 while listening to music. Keep the count steady.</p>
+</div>
+<div class="lesson">
+<h3>Lesson 2: Drums</h3>
+<p>Understand kick, snare, hi-hat, shaker and percussion patterns.</p>
+</div>
+<div class="lesson">
+<h3>Lesson 3: Bass</h3>
+<p>Learn how bass supports the drums and gives a beat its groove.</p>
+</div>
+<div class="lesson">
+<h3>Lesson 4: Melody</h3>
+<p>Learn how melodies, chords and vocal arrangements work together.</p>
+</div>
+<div class="lesson">
+<h3>Lesson 5: Song arrangement</h3>
+<p>Understand intros, verses, choruses, bridges and outros.</p>
+</div>
+</div>
+</section>
+
+<section id="roadmap">
+<div class="card">
+<h2>Your Professional Music Journey</h2>
+<p>Progress through these levels at your own pace.</p>
+<div class="lesson"><h3>Level 1 — Beginner</h3><p>Rhythm, counting, listening, basic beats and singing fundamentals.</p></div>
+<div class="lesson"><h3>Level 2 — Intermediate</h3><p>Drum programming, melodies, bass, lyrics and recording.</p></div>
+<div class="lesson"><h3>Level 3 — Advanced</h3><p>Arrangement, sound selection, mixing, effects and vocal production.</p></div>
+<div class="lesson"><h3>Level 4 — Professional</h3><p>Mastering, release preparation, copyright, music marketing and business.</p></div>
+</div>
+<div class="card">
+<h3>My learning notes</h3>
+<textarea id="notes" placeholder="Write what you learned today..."></textarea>
+<button onclick="saveNotes()">Save progress</button>
+<p id="noteStatus"></p>
+</div>
+</section>
+
+</main>
+
+<footer>RICHIEZ AI MUSIC STUDIO · Built for Android and Chromebook</footer>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+function suggest(q){
+document.getElementById('question').value=q;
+askTeacher();
+}
+
+function askTeacher(){
+let q=document.getElementById('question').value.toLowerCase();
+let a="Let's learn step by step. ";
+if(!q.trim()){a="Please enter a question first."}
+else if(q.includes('afro')||q.includes('beat')){
+a="Start with a tempo around 100–115 BPM. Add a kick drum, clap and hi-hat. Build a repeating rhythm. Next, add percussion and bass. Finally, develop a melody and arrangement. Practise one layer at a time.";
+}
+else if(q.includes('sing')||q.includes('voice')){
+a="Start with gentle breathing and humming. Practise matching comfortable notes. Record yourself and listen back. Work on pitch, timing and clear pronunciation. Never force your voice when it hurts.";
+}
+else if(q.includes('mix')||q.includes('master')){
+a="Mixing means balancing the sounds in your song. Start with volume levels, then use EQ to create space, compression to control dynamics and effects such as reverb carefully. Mastering prepares the final mix for distribution.";
+}
+else if(q.includes('lyric')||q.includes('songwrit')){
+a="Start with a song idea or emotion. Write a simple chorus that communicates the main message. Build verses around that message. Try a verse, chorus, second verse and final chorus arrangement.";
+}
+else if(q.includes('music production')||q.includes('producer')){
+a="A producer develops the musical idea, creates or arranges sounds, guides recordings and helps shape the final song. Learn rhythm, melody, arrangement, recording, mixing and mastering.";
+}
+else{
+a="I can help you study music production, Afrobeats, singing, songwriting, recording, mixing and mastering. Try asking one specific question so we can work through it step by step.";
+}
+document.getElementById('answer').innerText=a;
+}
+
+function startVoice(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert("Voice input is not supported in this browser. Try Chrome.");return;}
+let r=new SR();
+r.lang='en-NG';
+r.onresult=e=>{
+document.getElementById('question').value=e.results[0][0].transcript;
+askTeacher();
+};
+r.onerror=()=>alert("Voice input could not start. Check microphone permission.");
+r.start();
+}
+
+function speakAnswer(){
+let text=document.getElementById('answer').innerText;
+if(!('speechSynthesis' in window)){alert("Speech is not supported.");return;}
+speechSynthesis.cancel();
+let msg=new SpeechSynthesisUtterance(text);
+msg.lang='en-NG';
+speechSynthesis.speak(msg);
+}
+
+let audio;
+function sound(f){
+audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+if(audio.state==='suspended')audio.resume();
+let osc=audio.createOscillator();
+let gain=audio.createGain();
+osc.connect(gain);
+gain.connect(audio.destination);
+let now=audio.currentTime;
+if(f==='kick'){
+osc.type='sine';osc.frequency.setValueAtTime(150,now);
+osc.frequency.exponentialRampToValueAtTime(40,now+.16);
+gain.gain.setValueAtTime(.9,now);gain.gain.exponentialRampToValueAtTime(.001,now+.2);
+osc.start(now);osc.stop(now+.21);
+}else if(f==='bass'){
+osc.type='sawtooth';osc.frequency.value=65;
+gain.gain.setValueAtTime(.25,now);gain.gain.exponentialRampToValueAtTime(.001,now+.3);
+osc.start(now);osc.stop(now+.31);
+}else{
+let buffer=audio.createBuffer(1,audio.sampleRate*.12,audio.sampleRate);
+let data=buffer.getChannelData(0);
+for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+let src=audio.createBufferSource();src.buffer=buffer;
+let filter=audio.createBiquadFilter();
+filter.type=f==='hat'?'highpass':'lowpass';
+filter.frequency.value=f==='hat'?7000:1800;
+let g=audio.createGain();g.gain.value=f==='hat'?.12:.35;
+src.connect(filter);filter.connect(g);g.connect(audio.destination);src.start();
+}
+}
+function playSound(f){sound(f)}
+
+let steps=Array.from({length:16},()=>false);
+let running=false,beatTimer=null,step=0;
+const seq=document.getElementById('sequencer');
+steps.forEach((v,i)=>{
+let b=document.createElement('button');
+b.innerText=i+1;
+b.style.background='#233b60';
+b.onclick=()=>{
+steps[i]=!steps[i];
+b.style.background=steps[i]?'#087bd5':'#233b60';
+};
+seq.appendChild(b);
+});
+function toggleBeat(){
+if(running){clearInterval(beatTimer);running=false;document.getElementById('playButton').innerText='▶ Play beat';return;}
+if(!steps.some(Boolean)){steps[0]=true;steps[4]=true;steps[8]=true;steps[12]=true;[0,4,8,12].forEach(i=>seq.children[i].style.background='#087bd5');}
+running=true;step=0;
+document.getElementById('playButton').innerText='■ Stop beat';
+let play=()=>{
+if(steps[step])sound('kick');
+if(step%4===2)sound('hat');
+step=(step+1)%16;
+};
+play();
+beatTimer=setInterval(play,60000/Number(document.getElementById('bpm').value)/4);
+}
+function clearBeat(){
+steps.fill(false);
+[...seq.children].forEach(b=>b.style.background='#233b60');
+if(running)toggleBeat();
+}
+function startTimer(){
+let t=30;
+document.getElementById('timer').innerText=t+' seconds remaining';
+let id=setInterval(()=>{
+t--;
+document.getElementById('timer').innerText=t+' seconds remaining';
+if(t<=0){clearInterval(id);document.getElementById('timer').innerText='Practice complete.';}
+},1000);
+}
+function saveLyrics(){
+localStorage.setItem('richiezLyrics',document.getElementById('lyrics').value);
+document.getElementById('lyricStatus').innerText='Lyrics saved on this device.';
+}
+function saveNotes(){
+localStorage.setItem('richiezNotes',document.getElementById('notes').value);
+document.getElementById('noteStatus').innerText='Progress saved on this device.';
+}
+document.getElementById('lyrics').value=localStorage.getItem('richiezLyrics')||'';
+document.getElementById('notes').value=localStorage.getItem('richiezNotes')||'';
+</script>
+</body>
+</html>
